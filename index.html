@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sio &amp; Style — بطاقة الوفاء</title>
+  <meta name="theme-color" content="#d4af37" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --surface: #151519;
+      --surface-2: #1e1e24;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5f3ee;
+      --muted: #a6a196;
+      --border: rgba(212, 175, 55, 0.24);
+      --danger: #e05252;
+      --ok: #2ecc71;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1d190e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .crown {
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .rule-badge {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .stamp {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(212, 175, 55, 0.35);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      padding: 6px;
+    }
+
+    .stamp.done {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.1));
+      color: var(--gold);
+    }
+
+    .stamp.free-slot {
+      border: 1.5px dashed var(--ok);
+      color: var(--ok);
+    }
+
+    .stamp.free-ready {
+      border: 2px solid var(--ok);
+      background: rgba(46, 204, 113, 0.18);
+      color: #7ef2ad;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .banner-free {
+      background: rgba(46, 204, 113, 0.14);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+      color: #8af5b5;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .qr-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button, .btn {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button.secondary, .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.danger {
+      background: rgba(224, 82, 82, 0.16);
+      color: #ff8585;
+      border: 1px solid rgba(224, 82, 82, 0.4);
+    }
+
+    button.ok {
+      background: var(--ok);
+      color: #0b1910;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    label.check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    label.check-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 6px;
+      font-size: 12px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--border);
+    }
+
+    .client-item {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .client-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1c22;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <button id="logoBtn" class="logo-btn" type="button" aria-label="Sio and Style Logo">
+        <span class="crown">✂️👑</span>
+        <span class="brand-title">SIO &amp; STYLE</span>
+      </button>
+      <p class="brand-sub">حجامة رجالية — 7 حجامات والثامنة بلاش</p>
+    </header>
+
+    <!-- بطاقة الحريف -->
+    <section id="clientCardSection" class="card">
+      <div class="card-title">
+        <span id="clientNameDisplay">بطاقة الحريف</span>
+        <span class="rule-badge">7 مدفوعة = 8 مجانية</span>
+      </div>
+      <p id="clientPhoneDisplay" class="muted"></p>
+
+      <div id="freeCutBanner" class="banner-free hidden">
+        مبروك! كملت 7 حجامات — الحجامة الثامنة متاعك مجانية توة 🎉
+      </div>
+
+      <div id="stampsGrid" class="stamps-grid"></div>
+
+      <div class="meta-row">
+        <span id="progressText">التقدم: 0 / 7</span>
+        <span id="lastVisitText">آخر زيارة: —</span>
+      </div>
+
+      <div class="btn-row">
+        <button id="copyClientLinkBtn" class="secondary" type="button">نسخ رابط البطاقة</button>
+        <a id="waClientShareBtn" class="btn secondary" target="_blank" rel="noopener">إرسال عبر واتساب</a>
+      </div>
+
+      <div class="qr-box">
+        <canvas id="qrCanvas"></canvas>
+        <span class="muted">امسح رمز QR لفتح البطاقة</span>
+      </div>
+    </section>
+
+    <!-- نافذة كود PIN للحجام -->
+    <section id="pinSection" class="card hidden">
+      <div class="card-title">
+        <span>دخول فضاء الحجام</span>
+        <button id="cancelPinBtn" class="secondary" type="button">إلغاء</button>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">أدخل الرمز السري لفتح لوحة التحكم:</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري" />
+      <div class="btn-row">
+        <button id="submitPinBtn" type="button">تأكيد الدخول</button>
+      </div>
+    </section>
+
+    <!-- فضاء الحجام -->
+    <section id="adminSection" class="card hidden">
+      <div class="card-title">
+        <span>فضاء الحجام</span>
+        <button id="lockAdminBtn" class="danger" type="button">خروج</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="clients" type="button">الحرفاء</button>
+        <button class="tab-btn" data-tab="new" type="button">جديد</button>
+        <button class="tab-btn" data-tab="reminders" type="button">تذكير 21ي</button>
+        <button class="tab-btn" data-tab="stats" type="button">إحصائيات</button>
+      </div>
+
+      <!-- تبويب الحرفاء -->
+      <div id="tab-clients">
+        <input id="searchInput" type="search" placeholder="لوج بالاسم ولا برقم التليفون..." />
+        <div id="clientsList"></div>
+      </div>
+
+      <!-- تبويب حريف جديد -->
+      <div id="tab-new" class="hidden">
+        <input id="newName" type="text" placeholder="اسم الحريف (مثال: كريم بن صالح)" />
+        <input id="newPhone" type="tel" placeholder="رقم التليفون (مثال: 21622111222)" />
+        <label class="check-row">
+          <input id="countTodayCut" type="checkbox" checked />
+          <span>احسب حجامة اليوم كأول ختمة (1)</span>
+        </label>
+        <button id="createClientBtn" type="button">إضافة الحريف</button>
+      </div>
+
+      <!-- تبويب التذكير بعد 21 يوم -->
+      <div id="tab-reminders" class="hidden">
+        <p class="muted" style="margin-bottom: 12px;">
+          الحرفاء اللي فات عليهم 21 يوم ولا أكثر من آخر زيارة:
+        </p>
+        <div id="remindersList"></div>
+      </div>
+
+      <!-- تبويب الإحصائيات -->
+      <div id="tab-stats" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="statTotalClients" class="stat-num">0</div>
+            <div class="muted">جملة الحرفاء</div>
+          </div>
+          <div class="stat-box">
+            <div id="statMonthVisits" class="stat-num">0</div>
+            <div class="muted">حجامات هذا الشهر</div>
+          </div>
+          <div class="stat-box">
+            <div id="statAllVisits" class="stat-num">0</div>
+            <div class="muted">جملة الحجامات</div>
+          </div>
+          <div class="stat-box">
+            <div id="statFreeGiven" class="stat-num">0</div>
+            <div class="muted">حجامات مجانية</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: 16px;">
+          <button id="exportJsonBtn" class="secondary" type="button">تصدير نسخة (JSON)</button>
+          <label class="btn secondary" style="cursor: pointer;">
+            استيراد نسخة (JSON)
+            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="resetDefaultBtn" class="danger" type="button">إرجاع القائمة الأصلية</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const ADMIN_PIN = "62330301019";
+    const STORAGE_KEY = "sio_style_data_v3";
+    const LAST_CLIENT_KEY = "sio_style_last_client_v3";
+    const ADMIN_SESSION_KEY = "sio_style_admin_until_v3";
+
+    function toLatinDigits(value) {
+      return String(value)
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776));
+    }
+
+    function daysAgoIso(days) {
+      return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+    }
+
+    const DEFAULT_CLIENTS = [
+      {
+        id: "karim",
+        name: "كريم بن صالح",
+        phone: "21622111222",
+        stamps: 5,
+        freeCutsGiven: 0,
+        createdAt: daysAgoIso(35),
+        lastVisit: daysAgoIso(6),
+        history: [
+          { type: "paid", date: daysAgoIso(35) },
+          { type: "paid", date: daysAgoIso(28) },
+          { type: "paid", date: daysAgoIso(20) },
+          { type: "paid", date: daysAgoIso(12) },
+          { type: "paid", date: daysAgoIso(6) }
+        ],
+        lastReminderAt: null
+      },
+      {
+        id: "youssef",
+        name: "يوسف الترابلسي",
+        phone: "21655333444",
+        stamps: 7,
+        freeCutsGiven: 0,
+        createdAt: daysAgoIso(60),
+        lastVisit: daysAgoIso(4),
+        history: [
+          { type: "paid", date: daysAgoIso(60) },
+          { type: "paid", date: daysAgoIso(50) },
+          { type: "paid", date: daysAgoIso(40) },
+          { type: "paid", date: daysAgoIso(30) },
+          { type: "paid", date: daysAgoIso(20) },
+          { type: "paid", date: daysAgoIso(12) },
+          { type: "paid", date: daysAgoIso(4) }
+        ],
+        lastReminderAt: null
+      },
+      {
+        id: "mehdi",
+        name: "مهدي الغربي",
+        phone: "21698777888",
+        stamps: 1,
+        freeCutsGiven: 1,
+        createdAt: daysAgoIso(80),
+        lastVisit: daysAgoIso(25),
+        history: [
+          { type: "paid", date: daysAgoIso(55) },
+          { type: "free", date: daysAgoIso(45) },
+          { type: "paid", date: daysAgoIso(25) }
+        ],
+        lastReminderAt: null
+      }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = toLatinDigits(msg);
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = { clients: JSON.parse(JSON.stringify(DEFAULT_CLIENTS)) };
+          saveData(initial);
+          return initial;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.clients)) {
+          return { clients: [] };
+        }
+        return parsed;
+      } catch {
+        return { clients: [] };
+      }
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function daysSince(isoDate) {
+      if (!isoDate) return null;
+      const diff = Date.now() - new Date(isoDate).getTime();
+      return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function formatDate(isoDate) {
+      if (!isoDate) return "—";
+      const d = new Date(isoDate);
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year = d.getFullYear();
+      return toLatinDigits(${day}/${month}/${year});
+    }
+
+    function cleanPhoneForWa(phone) {
+      const digits = toLatinDigits(String(phone || "")).replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.length === 😎 return "216" + digits;
+      return digits;
+    }
+
+    function getClientUrl(clientId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("client", clientId);
+      return url.toString();
+    }
+
+    function getActiveClientId() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get("client");
+      if (fromUrl) {
+        localStorage.setItem(LAST_CLIENT_KEY, fromUrl);
+        return fromUrl;
+      }
+      return localStorage.getItem(LAST_CLIENT_KEY) || "";
+    }
+
+    function renderClientCard() {
+      const data = loadData();
+      const activeId = getActiveClientId();
+      const client = data.clients.find((c) => c.id === activeId) || data.clients[0] || null;
+
+      const nameEl = document.getElementById("clientNameDisplay");
+      const phoneEl = document.getElementById("clientPhoneDisplay");
+      const gridEl = document.getElementById("stampsGrid");
+      const bannerEl = document.getElementById("freeCutBanner");
+      const progressEl = document.getElementById("progressText");
+      const lastVisitEl = document.getElementById("lastVisitText");
+      const copyBtn = document.getElementById("copyClientLinkBtn");
+      const waBtn = document.getElementById("waClientShareBtn");
+      const qrCanvas = document.getElementById("qrCanvas");
+
+      if (!client) {
+        nameEl.textContent = "ما فماش بطاقة حريف حاليا";
+        phoneEl.textContent = toLatinDigits("انقر 5 مرات على الشعار لإضافة أول حريف");
+        bannerEl.classList.add("hidden");
+        gridEl.innerHTML = "";
+        progressEl.textContent = toLatinDigits("التقدم: 0 / 7");
+        lastVisitEl.textContent = "آخر زيارة: —";
+        copyBtn.classList.add("hidden");
+        waBtn.classList.add("hidden");
+        return;
+      }
+
+      copyBtn.classList.remove("hidden");
+      waBtn.classList.remove("hidden");
+
+      nameEl.textContent = client.name;
+      phoneEl.textContent = client.phone ? toLatinDigits(الهاتف: ${client.phone}) : "";
+
+      const stamps = Number(client.stamps || 0);
+      const freeReady = stamps >= 7;
+      bannerEl.classList.toggle("hidden", !freeReady);
+
+      gridEl.innerHTML = "";
+      for (let i = 1; i <= 8; i++) {
+        const div = document.createElement("div");
+        if (i <= 7) {
+          const isStamped = i <= stamps;
+          div.className = stamp ${isStamped ? "done" : ""};
+          div.innerHTML = isStamped
+            ? toLatinDigits(<span>✓</span><span>حجامة ${i}</span>)
+            : toLatinDigits(<span>حجامة ${i}</span>);
+        } else {
+          div.className = stamp ${freeReady ? "free-ready" : "free-slot"};
+          div.innerHTML = freeReady
+            ? toLatinDigits(<span>🎁</span><span>8 بلاش!</span>)
+            : toLatinDigits(<span>8</span><span>بلاش</span>);
+        }
+        gridEl.appendChild(div);
+      }
+
+      progressEl.textContent = toLatinDigits(التقدم: ${Math.min(stamps, 7)} / 7);
+      lastVisitEl.textContent = آخر زيارة: ${formatDate(client.lastVisit)};
+
+      const link = getClientUrl(client.id);
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(link);
+          showToast("تم نسخ رابط البطاقة");
+        } catch {
+          showToast(link);
+        }
+      };
+
+      const msg = toLatinDigits(
+        أهلا ${client.name}، هذي بطاقة الوفاء متاعك في Sio & Style: ${link} (7 حجامات والثامنة بلاش)
+      );
+      const waPhone = cleanPhoneForWa(client.phone);
+      waBtn.href = waPhone
+        ? https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}
+        : https://wa.me/?text=${encodeURIComponent(msg)};
+
+      if (window.QRCode && qrCanvas) {
+        QRCode.toCanvas(qrCanvas, link, { width: 130, margin: 1 }, () => {});
+      }
+    }
+
+    // 5 نقرات على الشعار لفتح نافذة PIN
+    let logoTaps = 0;
+    let logoTimer = null;
+    document.getElementById("logoBtn").addEventListener("click", () => {
+      logoTaps += 1;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => {
+        logoTaps = 0;
+      }, 1500);
+
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        openAdminFlow();
+      }
+    });
+
+    function isAdminSessionValid() {
+      const until = Number(localStorage.getItem(ADMIN_SESSION_KEY) || 0);
+      return Date.now() < until;
+    }
+
+    function openAdminFlow() {
+      const pinSection = document.getElementById("pinSection");
+      const adminSection = document.getElementById("adminSection");
+      if (isAdminSessionValid()) {
+        pinSection.classList.add("hidden");
+        adminSection.classList.remove("hidden");
+        renderAdmin();
+      } else {
+        adminSection.classList.add("hidden");
+        pinSection.classList.remove("hidden");
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    document.getElementById("cancelPinBtn").addEventListener("click", () => {
+      document.getElementById("pinSection").classList.add("hidden");
+    });
+
+    document.getElementById("submitPinBtn").addEventListener("click", () => {
+      const val = toLatinDigits(document.getElementById("pinInput").value.trim());
+      if (val === ADMIN_PIN) {
+        const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+        localStorage.setItem(ADMIN_SESSION_KEY, String(Date.now() + thirtyDays));
+        document.getElementById("pinSection").classList.add("hidden");
+        document.getElementById("adminSection").classList.remove("hidden");
+        showToast("مرحبا بيك في فضاء الحجام");
+        renderAdmin();
+      } else {
+        showToast("الرمز السري غالط");
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      localStorage.removeItem(ADMIN_SESSION_KEY);
+      document.getElementById("adminSection").classList.add("hidden");
+      showToast("تم الخروج من فضاء الحجام");
+    });
+
+    // التبويبات
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["clients", "new", "reminders", "stats"].forEach((t) => {
+          document.getElementById(tab-${t}).classList.toggle("hidden", t !== tab);
+        });
+        renderAdmin();
+      });
+    });
+
+    function addStamp(clientId) {
+      const data = loadData();
+      const c = data.clients.find((x) => x.id === clientId);
+      if (!c) return;
+      const now = new Date().toISOString();
+      c.history = c.history || [];
+      c.history.push({ type: "paid", date: now });
+      c.lastVisit = now;
+      c.stamps = Math.min(7, Number(c.stamps || 0) + 1);
+      saveData(data);
+      localStorage.setItem(LAST_CLIENT_KEY, c.id);
+      renderClientCard();
+      renderAdmin();
+      showToast(c.stamps >= 7 ? "كمل 7 حجامات — الثامنة بلاش!" : "تزادت ختمة جديدة");
+    }
+
+    function giveFreeCut(clientId) {
+      const data = loadData();
+      const c = data.clients.find((x) => x.id === clientId);
+      if (!c) return;
+      const now = new Date().toISOString();
+      c.history = c.history || [];
+      c.history.push({ type: "free", date: now });
+      c.freeCutsGiven = Number(c.freeCutsGiven || 0) + 1;
+      c.lastVisit = now;
+      c.stamps = 0;
+      saveData(data);
+      renderClientCard();
+      renderAdmin();
+      showToast("تم تسجيل الحجامة المجانية وتصفير العداد");
+    }
+
+    function undoLastVisit(clientId) {
+      const data = loadData();
+      const c = data.clients.find((x) => x.id === clientId);
+      if (!c || !Array.isArray(c.history) || c.history.length === 0) {
+        showToast("ما فماش زيارة للتراجع");
+        return;
+      }
+      const last = c.history.pop();
+      if (last.type === "paid") {
+        c.stamps = Math.max(0, Number(c.stamps || 0) - 1);
+      } else if (last.type === "free") {
+        c.freeCutsGiven = Math.max(0, Number(c.freeCutsGiven || 0) - 1);
+        c.stamps = 7;
+      }
+      const prevPaidOrFree = [...c.history].reverse().find((h) => h.type === "paid" || h.type === "free");
+      c.lastVisit = prevPaidOrFree ? prevPaidOrFree.date : (c.createdAt || null);
+      saveData(data);
+      renderClientCard();
+      renderAdmin();
+      showToast("تم التراجع عن آخر زيارة");
+    }
+
+    function deleteClient(clientId) {
+      const data = loadData();
+      const idx = data.clients.findIndex((x) => x.id === clientId);
+      if (idx === -1) return;
+      if (!confirm(متأكد تحب تفسخ الحريف "${data.clients[idx].name}"؟)) return;
+      data.clients.splice(idx, 1);
+      saveData(data);
+      renderClientCard();
+      renderAdmin();
+      showToast("تم فسخ الحريف");
+    }
+
+    function openClientCard(clientId) {
+      localStorage.setItem(LAST_CLIENT_KEY, clientId);
+      const url = new URL(window.location.href);
+      url.searchParams.set("client", clientId);
+      window.history.replaceState({}, "", url.toString());
+      renderClientCard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderClientsTab() {
+      const data = loadData();
+      const q = toLatinDigits(document.getElementById("searchInput").value.trim().toLowerCase());
+      const listEl = document.getElementById("clientsList");
+      const filtered = data.clients.filter((c) => {
+        return (
+          c.name.toLowerCase().includes(q) ||
+          toLatinDigits(String(c.phone || "")).toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = <p class="muted">ما فماش حرفاء مطابقين.</p>;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.forEach((c) => {
+        const stamps = Number(c.stamps || 0);
+        const freeReady = stamps >= 7;
+        const box = document.createElement("div");
+        box.className = "client-item";
+        box.innerHTML = toLatinDigits(`
+          <div class="client-top">
+            <strong>${c.name}</strong>
+            <span class="rule-badge">${freeReady ? "8 مجانية جاهزة!" : `${stamps} / 7`}</span>
+          </div>
+          <div class="muted" style="margin-bottom: 8px;">
+            ${c.phone ?📞 ${c.phone} • ` : ""}آخر زيارة: ${formatDate(c.lastVisit)}
+          </div>
+          <div class="btn-row">
+            <button type="button" data-act="stamp" data-id="${c.id}">+ ختمة</button>
+            ${freeReady ? <button type="button" class="ok" data-act="free" data-id="${c.id}">حجامة 8 بلاش</button> : ""}
+            <button type="button" class="secondary" data-act="undo" data-id="${c.id}">تراجع</button>
+            <button type="button" class="secondary" data-act="view" data-id="${c.id}">البطاقة</button>
+            <button type="button" class="danger" data-act="del" data-id="${c.id}">فسخ</button>
+          </div>
+        `);
+        listEl.appendChild(box);
+      });
+
+      listEl.querySelectorAll("button").forEach((b) => {
+        const id = b.dataset.id;
+        const act = b.dataset.act;
+        b.addEventListener("click", () => {
+          if (act === "stamp") addStamp(id);
+          if (act === "free") giveFreeCut(id);
+          if (act === "undo") undoLastVisit(id);
+          if (act === "view") openClientCard(id);
+          if (act === "del") deleteClient(id);
+        });
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderClientsTab);
+
+    document.getElementById("createClientBtn").addEventListener("click", () => {
+      const name = document.getElementById("newName").value.trim();
+      const phone = toLatinDigits(document.getElementById("newPhone").value.trim());
+      const countToday = document.getElementById("countTodayCut").checked;
+
+      if (!name) {
+        showToast("اكتب اسم الحريف");
+        return;
+      }
+
+      const now = new Date().toISOString();
+      const newClient = {
+        id: "c_" + Date.now().toString(36),
+        name,
+        phone,
+        stamps: countToday ? 1 : 0,
+        freeCutsGiven: 0,
+        createdAt: now,
+        lastVisit: countToday ? now : null,
+        history: countToday ? [{ type: "paid", date: now }] : [],
+        lastReminderAt: null
+      };
+
+      const data = loadData();
+      data.clients.unshift(newClient);
+      saveData(data);
+      localStorage.setItem(LAST_CLIENT_KEY, newClient.id);
+
+      document.getElementById("newName").value = "";
+      document.getElementById("newPhone").value = "";
+      renderClientCard();
+      renderAdmin();
+      showToast("تزاد الحريف بنجاح");
+    });
+
+    function renderRemindersTab() {
+      const data = loadData();
+      const listEl = document.getElementById("remindersList");
+      const inactive = data.clients.filter((c) => {
+        const d = daysSince(c.lastVisit);
+        return d !== null && d >= 21;
+      });
+
+      if (inactive.length === 0) {
+        listEl.innerHTML = toLatinDigits(<p class="muted">ما فماش حرفاء فات عليهم 21 يوم.</p>);
+        return;
+      }
+
+      listEl.innerHTML = "";
+      inactive.forEach((c) => {
+        const d = daysSince(c.lastVisit);
+        const text = toLatinDigits(
+          أهلا ${c.name}، توحشناك في Sio & Style! فاتوا ${d} يوم على آخر حجامة، مرحبا بيك في أي وقت.
+        );
+        const waPhone = cleanPhoneForWa(c.phone);
+        const waHref = waPhone
+          ? https://wa.me/${waPhone}?text=${encodeURIComponent(text)}
+          : https://wa.me/?text=${encodeURIComponent(text)};
+
+        const div = document.createElement("div");
+        div.className = "client-item";
+        div.innerHTML = toLatinDigits(`
+          <div class="client-top">
+            <strong>${c.name}</strong>
+            <span class="rule-badge">منذ ${d} يوم</span>
+          </div>
+          <div class="muted" style="margin-bottom: 8px;">
+            ${c.lastReminderAt ? تم التذكير: ${formatDate(c.lastReminderAt)} : "لم يتم التذكير بعد"}
+          </div>
+          <a class="btn" href="${waHref}" target="_blank" rel="noopener" data-rem-id="${c.id}">
+            إرسال تذكير واتساب
+          </a>
+        `);
+        div.querySelector("a").addEventListener("click", () => {
+          const fresh = loadData();
+          const target = fresh.clients.find((x) => x.id === c.id);
+          if (target) {
+            target.lastReminderAt = new Date().toISOString();
+            saveData(fresh);
+            setTimeout(renderRemindersTab, 300);
+          }
+        });
+        listEl.appendChild(div);
+      });
+    }
+
+    function renderStatsTab() {
+      const data = loadData();
+      const now = new Date();
+      let monthVisits = 0;
+      let allVisits = 0;
+      let freeGiven = 0;
+
+      data.clients.forEach((c) => {
+        freeGiven += Number(c.freeCutsGiven || 0);
+        (c.history || []).forEach((h) => {
+          allVisits += 1;
+          const hd = new Date(h.date);
+          if (hd.getFullYear() === now.getFullYear() && hd.getMonth() === now.getMonth()) {
+            monthVisits += 1;
+          }
+        });
+      });
+
+      document.getElementById("statTotalClients").textContent = toLatinDigits(data.clients.length);
+      document.getElementById("statMonthVisits").textContent = toLatinDigits(monthVisits);
+      document.getElementById("statAllVisits").textContent = toLatinDigits(allVisits);
+      document.getElementById("statFreeGiven").textContent = toLatinDigits(freeGiven);
+    }
+
+    function renderAdmin() {
+      renderClientsTab();
+      renderRemindersTab();
+      renderStatsTab();
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(loadData(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = sio-style-backup-${toLatinDigits(new Date().toISOString().slice(0, 10))}.json;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل نسخة JSON");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          if (!Array.isArray(parsed.clients)) {
+            showToast("ملف JSON غير صالح");
+            return;
+          }
+          saveData({ clients: parsed.clients });
+          renderClientCard();
+          renderAdmin();
+          showToast("تم استيراد البيانات بنجاح");
+        } catch {
+          showToast("خطأ في قراءة الملف");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      if (!confirm("متأكد تحب ترجع القائمة الأصلية؟")) return;
+      const fresh = { clients: JSON.parse(JSON.stringify(DEFAULT_CLIENTS)) };
+      saveData(fresh);
+      localStorage.removeItem(LAST_CLIENT_KEY);
+      renderClientCard();
+      renderAdmin();
+      showToast("تم إرجاع القائمة الأصلية");
+    });
+
+    renderClientCard();
+  </script>
+</body>
+</html>
